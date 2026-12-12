@@ -49,16 +49,19 @@
   <img src="https://streak-stats.demolab.com/?user=saidatulawwaliyah5-design&theme=tokyonight&hide_border=true" />
 </p>
 
-### 📈 Grafik Aktivitas
+### 📈 Grafik Kontribusi
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=saidatulawwaliyah5-design&theme=tokyo-night&hide_border=true" />
+  <img src="https://ghchart.rshah.org/00f7ff/saidatulawwaliyah5-design" width="85%" />
 </p>
 
-### 🏆 Trofi
+### 🏅 Badge
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=saidatulawwaliyah5-design&theme=tokyonight&no-frame=true&row=1&column=7" />
+  <img src="https://img.shields.io/github/followers/saidatulawwaliyah5-design?style=for-the-badge&logo=github&color=0e75b6" />
+  <img src="https://img.shields.io/badge/Informatics-Engineering-00f7ff?style=for-the-badge&logo=codeforces&logoColor=white" />
+  <img src="https://img.shields.io/badge/AI-Enthusiast-b57bff?style=for-the-badge&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-Learning-50fa7b?style=for-the-badge" />
 </p>
 
 ---
