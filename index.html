@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Snake | Saidatul Awwaliyah</title>
+<style>
+:root{--c:#00f7ff;--p:#b57bff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0,#1a0b3b,#0d1117 60%);color:#e6edf3;font-family:'Courier New',monospace;padding:12px;user-select:none}
+h1{margin:0 0 4px;color:var(--c);text-shadow:0 0 12px var(--c);font-size:1.7rem;text-align:center}
+.sub{color:#8b949e;margin-bottom:10px;font-size:.85rem;text-align:center}
+.bar{display:flex;gap:24px;margin-bottom:8px;font-size:1.05rem}
+.bar b{color:var(--p)}
+.wrap{position:relative;width:min(92vw,400px)}
+canvas{width:100%;height:auto;display:block;border:2px solid var(--c);border-radius:10px;box-shadow:0 0 24px rgba(0,247,255,.35);background:#0d1117;touch-action:none}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:rgba(13,17,23,.82);border-radius:10px;font-size:1.3rem;line-height:1.6;cursor:pointer;color:var(--c)}
+#msg small{color:#8b949e;font-size:.8rem}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;margin-top:14px;justify-content:center}
+.pad button{background:#161b22;color:var(--c);border:1px solid var(--c);border-radius:10px;font-size:1.4rem;cursor:pointer}
+.pad button:active{background:var(--c);color:#0d1117}
+.up{grid-column:2}.lf{grid-column:1;grid-row:2}.dn{grid-column:2;grid-row:2}.rt{grid-column:3;grid-row:2}
+a{color:var(--p);margin-top:14px;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>&lt;Code Snake/&gt;</h1>
+<div class="sub">Makan simbol kode, jangan nabrak dinding atau badan sendiri!</div>
+<div class="bar"><span>Skor: <b id="sc">0</b></span><span>Terbaik: <b id="bs">0</b></span></div>
+<div class="wrap">
+  <canvas id="g" width="400" height="400"></canvas>
+  <div id="msg">&#9654; MULAI<br><small>Klik / tekan Spasi<br>Panah atau WASD untuk gerak</small></div>
+</div>
+<div class="pad">
+  <button class="up" data-d="u">&#9650;</button>
+  <button class="lf" data-d="l">&#9664;</button>
+  <button class="dn" data-d="d">&#9660;</button>
+  <button class="rt" data-d="r">&#9654;</button>
+</div>
+<a href="https://github.com/saidatulawwaliyah5-design">&larr; Kembali ke GitHub</a>
+<script>
+const cv=document.getElementById('g'),ctx=cv.getContext('2d');
+const msg=document.getElementById('msg'),scEl=document.getElementById('sc'),bsEl=document.getElementById('bs');
+const N=20,S=20,bits=['0','1','{}','</>','AI','py','if','#'];
+let snake,dir,next,food,score=0,best=0,timer,running=false;
+try{best=+localStorage.getItem('snakeBest')||0}catch(e){}
+function placeFood(){do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N),t:bits[Math.floor(Math.random()*bits.length)]}}while(snake.some(s=>s.x===food.x&&s.y===food.y))}
+function upd(){scEl.textContent=score;bsEl.textContent=best}
+function reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};next=dir;score=0;placeFood();upd()}
+function setDir(x,y){if(x===-dir.x&&y===-dir.y)return;next={x:x,y:y};if(!running)start()}
+function start(){if(running)return;reset();running=true;msg.style.display='none';loop()}
+function end(){running=false;if(score>best){best=score;try{localStorage.setItem('snakeBest',best)}catch(e){}}upd();msg.innerHTML='GAME OVER<br>Skor: '+score+'<br><small>Klik / tekan Spasi untuk main lagi</small>';msg.style.display='flex'}
+function tick(){dir=next;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y)){end();return}
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){score++;placeFood()}else snake.pop();
+  upd()}
+function draw(){
+  ctx.fillStyle='#0d1117';ctx.fillRect(0,0,400,400);
+  ctx.strokeStyle='rgba(255,255,255,.05)';
+  for(let i=0;i<=N;i++){ctx.beginPath();ctx.moveTo(i*S,0);ctx.lineTo(i*S,400);ctx.moveTo(0,i*S);ctx.lineTo(400,i*S);ctx.stroke()}
+  ctx.font='bold 13px Courier New';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='#b57bff';ctx.shadowBlur=12;ctx.fillStyle='#b57bff';
+  ctx.fillText(food.t,food.x*S+S/2,food.y*S+S/2);
+  ctx.shadowColor='#00f7ff';
+  snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#ffffff':'rgba(0,247,255,'+Math.max(.35,1-i*.03)+')';ctx.fillRect(s.x*S+2,s.y*S+2,S-4,S-4)});
+  ctx.shadowBlur=0}
+function loop(){if(!running)return;tick();draw();if(running)timer=setTimeout(loop,Math.max(60,130-score*3))}
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if([' ','enter'].includes(k)){e.preventDefault();start();return}
+  const m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+  if(m[k]){e.preventDefault();setDir(m[k][0],m[k][1])}});
+document.querySelectorAll('.pad button').forEach(b=>b.addEventListener('click',()=>{
+  const m={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[b.dataset.d];setDir(m[0],m[1])}));
+msg.addEventListener('click',start);
+let tx,ty;
+cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+  if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1)});
+reset();draw();
+</script>
+</body>
+</html>
