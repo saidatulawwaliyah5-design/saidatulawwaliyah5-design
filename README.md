@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/assets/header.svg" width="100%" />
+  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/header.svg" width="100%" />
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 ## 👩‍💻 Tentang Saya
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/assets/terminal.svg" width="85%" />
+  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/terminal.svg" width="85%" />
 </p>
 
 <details>
