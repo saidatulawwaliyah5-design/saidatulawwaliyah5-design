@@ -1,11 +1,5 @@
-<!-- HEADER ANIMASI -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,20&height=200&section=header&text=Saidatul%20Awwaliyah&fontSize=45&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Informatics%20Engineering%20%7C%20AI%20Enthusiast&descSize=18&descAlignY=55" />
-</p>
-
-<!-- TEKS MENGETIK -->
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&color=00F7FF&center=true&vCenter=true&width=550&lines=Mahasiswa+Teknik+Informatika;Belajar+Artificial+Intelligence+%F0%9F%A4%96;Membangun+Sistem+Informasi+%26+Web+App;Selalu+belajar%2C+selalu+ngoding+%F0%9F%9A%80" />
+  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/assets/header.svg" width="100%" />
 </p>
 
 <p align="center">
@@ -16,7 +10,11 @@
 
 ## 👩‍💻 Tentang Saya
 
-<details open>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/assets/terminal.svg" width="85%" />
+</p>
+
+<details>
 <summary><b>🎓 Klik untuk lihat detail</b></summary>
 <br>
 
@@ -61,12 +59,6 @@
 
 <p align="center">
   <img src="https://github-profile-trophy.vercel.app/?username=saidatulawwaliyah5-design&theme=tokyonight&no-frame=true&row=1&column=7" />
-</p>
-
-### 🐍 Ular Pemakan Kontribusi
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/output/github-snake-dark.svg" />
 </p>
 
 ---
