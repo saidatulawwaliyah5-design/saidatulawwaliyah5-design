@@ -97,6 +97,18 @@ Sistem Point of Sale untuk minimarket.
 
 ---
 
+## 🎮 Main Game
+
+<p align="center">
+  <a href="https://saidatulawwaliyah5-design.github.io/saidatulawwaliyah5-design/">
+    <img src="https://raw.githubusercontent.com/saidatulawwaliyah5-design/saidatulawwaliyah5-design/main/play.svg" width="75%" />
+  </a>
+</p>
+
+<p align="center"><i>Kontrol: panah / WASD di laptop, tombol layar atau swipe di HP. Coba pecahkan skor terbaikmu! 🐍</i></p>
+
+---
+
 ## 📫 Kontak
 
 <p align="center">
